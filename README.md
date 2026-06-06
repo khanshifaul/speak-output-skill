@@ -19,7 +19,7 @@ Installs Piper, voice model (en_US-ryan-medium), and `spk` shorthand command.
 ## Usage
 
 ```
-spk "Hello world"
+spk "Hello world"              # default speed (--length_scale 1.15)
 spk --length_scale 0.8 "Faster speech"
 ```
 
