@@ -37,7 +37,7 @@ spk --length_scale 0.8 "Faster speech"
 ```
 
 ### In agent responses
-1. Strip code blocks/backticks/special syntax — write a natural spoken version
+1. Strip code blocks/backticks/special syntax — write a natural spoken version. Avoid "dot", "slash", code terms. Rephrase awkward constructions — Piper chokes on non-natural phrasing.
 2. Keep to 1-3 sentences; summarize long text first
 3. Speak via `spk "text"` with 1-word bash description
 

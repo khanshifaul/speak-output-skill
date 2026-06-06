@@ -43,6 +43,8 @@ echo "[3/4] Installing spk script..."
 mkdir -p "$BIN_DIR"
 cat > "$BIN_DIR/spk" << 'SPK'
 #!/bin/bash
+pkill -f "piper.*en_US-ryan-medium" 2>/dev/null
+pkill aplay 2>/dev/null
 TEXT=""
 LENGTH_SCALE="1.3"
 while [[ $# -gt 0 ]]; do
@@ -52,7 +54,14 @@ while [[ $# -gt 0 ]]; do
     *) TEXT="$1"; shift ;;
   esac
 done
-echo "$TEXT" | piper --model "$HOME/.local/share/piper/en_US-ryan-medium.onnx" --length_scale "$LENGTH_SCALE" --output_raw | aplay -r 22050 -f S16_LE -B 100000 2>/dev/null
+TMPFILE=$(mktemp /tmp/spk-XXXXXX.wav)
+printf '%s' "$TEXT" \
+  | piper \
+    --model "$HOME/.local/share/piper/en_US-ryan-medium.onnx" \
+    --length_scale "$LENGTH_SCALE" \
+    --output_file "$TMPFILE" 2>/dev/null
+aplay -B 500000 "$TMPFILE" 2>/dev/null
+rm -f "$TMPFILE"
 echo
 SPK
 chmod +x "$BIN_DIR/spk"
