@@ -57,7 +57,10 @@ SCALE_ARGS=()
 if [ -n "$LENGTH_SCALE" ]; then
   SCALE_ARGS=(--length_scale "$LENGTH_SCALE")
 fi
-echo "$TEXT" | piper --model "$HOME/.local/share/piper/en_US-ryan-medium.onnx" "${SCALE_ARGS[@]}" --output_raw | aplay -r 22050 -f S16_LE 2>/dev/null &
+{
+  dd if=/dev/zero bs=2205 count=1 2>/dev/null
+  echo "$TEXT" | piper --model "$HOME/.local/share/piper/en_US-ryan-medium.onnx" "${SCALE_ARGS[@]}" --output_raw
+} | aplay -r 22050 -f S16_LE 2>/dev/null &
 echo
 SPK
 chmod +x "$BIN_DIR/spk"
