@@ -44,7 +44,7 @@ mkdir -p "$BIN_DIR"
 cat > "$BIN_DIR/spk" << 'SPK'
 #!/bin/bash
 TEXT=""
-LENGTH_SCALE="1.15"
+LENGTH_SCALE="1.3"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --length_scale) LENGTH_SCALE="$2"; shift 2 ;;
@@ -52,7 +52,7 @@ while [[ $# -gt 0 ]]; do
     *) TEXT="$1"; shift ;;
   esac
 done
-echo "$TEXT" | piper --model "$HOME/.local/share/piper/en_US-ryan-medium.onnx" --length_scale "$LENGTH_SCALE" --output_raw | aplay -r 22050 -f S16_LE -B 100000 2>/dev/null &
+echo "$TEXT" | piper --model "$HOME/.local/share/piper/en_US-ryan-medium.onnx" --length_scale "$LENGTH_SCALE" --output_raw | aplay -r 22050 -f S16_LE -B 100000 2>/dev/null
 echo
 SPK
 chmod +x "$BIN_DIR/spk"

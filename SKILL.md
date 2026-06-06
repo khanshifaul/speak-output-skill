@@ -32,7 +32,7 @@ This installs: Piper binary, en_US-ryan-medium voice, `spk` script to `~/.local/
 
 ### Basic
 ```
-spk "Hello world"          # default speed (--length_scale 1.15)
+spk "Hello world"          # default speed (--length_scale 1.3)
 spk --length_scale 0.8 "Faster speech"
 ```
 
@@ -51,7 +51,7 @@ To make TTS fire on every response without a trigger phrase, add this to `~/.cla
 ALL responses MUST be spoken aloud via Piper TTS. No trigger phrase needed.
 1. Strip code blocks/backticks/special syntax — write a natural spoken version
 2. Speak via `spk "text"`
-3. Rate control: `spk --length_scale 0.8 "text"` (default 1.15)
+3. Rate control: `spk --length_scale 0.8 "text"` (default 1.3)
 4. If long or multi-codeblock, summarize for speech first
 No thinking, no loading skills — just run it.
 ```
